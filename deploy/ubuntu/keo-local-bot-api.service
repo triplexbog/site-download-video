@@ -1,0 +1,16 @@
+[Unit]
+Description=KEO local Telegram Bot API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/telegram-bot-api/bin
+EnvironmentFile=/opt/keo-bot-download/.env
+ExecStart=/opt/telegram-bot-api/bin/telegram-bot-api --local --http-port=8081 --dir=/var/lib/telegram-bot-api --temp-dir=/var/lib/telegram-bot-api/temp --log=/var/log/telegram-bot-api/telegram-bot-api.log --verbosity=2
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

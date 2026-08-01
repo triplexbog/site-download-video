@@ -1,0 +1,19 @@
+[Unit]
+Description=KEO Saver bot
+After=network-online.target keo-local-bot-api.service
+Wants=network-online.target
+Requires=keo-local-bot-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/keo-bot-download
+EnvironmentFile=/opt/keo-bot-download/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/keo-bot-download/.venv/bin/python /opt/keo-bot-download/main.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/keo-bot-download/stdout.log
+StandardError=append:/var/log/keo-bot-download/stderr.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      WEB_ENV: production
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: 8000
+      WEB_TRUST_PROXY_HEADERS: "true"
+    expose:
+      - "8000"
+    volumes:
+      - keo_web_downloads:/app/downloads
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DOWNLOAD_API_URL: http://api:8000
+      DOWNLOAD_API_SHARED_SECRET: ${WEB_SHARED_SECRET}
+    ports:
+      - "${WEB_PUBLIC_PORT:-3000}:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  keo_web_downloads:

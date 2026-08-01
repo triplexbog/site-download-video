@@ -1,0 +1,30 @@
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    WEB_ENV=production \
+    WEB_HOST=0.0.0.0 \
+    WEB_PORT=8000 \
+    WEB_DOWNLOAD_DIR=/app/downloads/web
+
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y ca-certificates ffmpeg \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system keo \
+    && useradd --system --gid keo --home-dir /app keo
+
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --requirement requirements.txt
+
+COPY bot ./bot
+COPY webapp ./webapp
+RUN mkdir -p /app/downloads/web && chown -R keo:keo /app
+
+USER keo
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)" || exit 1
+
+CMD ["python", "-m", "webapp.main"]
