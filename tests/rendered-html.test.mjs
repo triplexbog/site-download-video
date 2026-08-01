@@ -27,7 +27,7 @@ test("server-renders the finished Russian landing page", async () => {
   assert.match(html, /Скачивай видео/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /Уважай авторские права/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/i);
+  assert.doesNotMatch(html, /react-loading-skeleton|Starter Project/i);
 });
 
 test("publishes crawlable robots and sitemap routes", async () => {

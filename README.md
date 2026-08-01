@@ -170,12 +170,12 @@ Swagger доступен на `/docs` только вне `WEB_ENV=production`.
 
 После привязки собственного домена добавьте его в `WEB_ALLOWED_ORIGINS` и проверьте canonical/sitemap в панели поисковой системы.
 
-## Публикация frontend через Sites
+## Публикация frontend
 
-Cloudflare/Sites подходит для Next.js frontend и server-side proxy. Сам `yt-dlp` и FFmpeg требуют отдельного Python-сервера или VPS.
+Frontend можно разместить на Cloudflare Workers или другом Node.js-хостинге с поддержкой server-side proxy. Сам `yt-dlp` и FFmpeg требуют отдельного Python-сервера или VPS.
 
 1. Разверните `Dockerfile.api` на сервере с HTTPS.
-2. В Sites задайте `DOWNLOAD_API_URL` и секрет `DOWNLOAD_API_SHARED_SECRET`.
+2. В настройках frontend-хостинга задайте `DOWNLOAD_API_URL` и секрет `DOWNLOAD_API_SHARED_SECRET`.
 3. На API задайте тот же `WEB_SHARED_SECRET`, включите `WEB_TRUST_PROXY_HEADERS=true` и укажите домен сайта в `WEB_ALLOWED_ORIGINS`.
 
 API не следует выставлять без секрета в публичный интернет.

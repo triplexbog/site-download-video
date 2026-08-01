@@ -12,7 +12,7 @@
     "start": "vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "test:api": "python -m unittest discover -s tests -p test_*.py",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern tools"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern tools --ignore-pattern .venv"
   },
   "dependencies": {
     "next": "^16.2.12",
