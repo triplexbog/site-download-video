@@ -9,6 +9,7 @@
     "dev": "vinext dev",
     "dev:api": "python -m webapp.main",
     "build": "vinext build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "test:api": "python -m unittest discover -s tests -p test_*.py",

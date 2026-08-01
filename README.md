@@ -180,6 +180,16 @@ Frontend можно разместить на Cloudflare Workers или друг
 
 API не следует выставлять без секрета в публичный интернет.
 
+### Демонстрация на GitHub Pages
+
+Статическая версия интерфейса доступна по адресу [triplexbog.github.io/site-download-video](https://triplexbog.github.io/site-download-video/) и автоматически публикуется из ветки `main` через workflow `pages.yml`. Она не запускает FastAPI, `yt-dlp` и FFmpeg, поэтому форма показывает уведомление о демонстрационном режиме и не отправляет ссылку на обработку.
+
+```bash
+npm run build:pages
+```
+
+Готовые статические файлы появятся в каталоге `out/`.
+
 ## Telegram-бот
 
 Старый сценарий продолжает работать:

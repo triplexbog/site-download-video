@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import "./globals.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const metadataBase = new URL(`${protocol}://${host}`);
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
-  return {
-    metadataBase,
+export const metadata: Metadata = {
+    metadataBase: new URL(`${siteUrl}/`),
     title: {
       default: "KEO Saver — скачать видео по ссылке онлайн",
       template: "%s · KEO Saver",
@@ -27,29 +22,28 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: "KEO Saver",
     publisher: "KEO Saver",
     category: "technology",
-    alternates: { canonical: "/" },
+    alternates: { canonical: `${siteUrl}/` },
     openGraph: {
       type: "website",
       locale: "ru_RU",
-      url: "/",
+      url: `${siteUrl}/`,
       siteName: "KEO Saver",
       title: "KEO Saver — ссылка превращается в файл",
       description: "Вставьте ссылку, выберите качество и скачайте видео или аудио.",
-      images: [{ url: "/og.png", width: 1792, height: 912, alt: "KEO Saver — ссылка, качество, файл" }],
+      images: [{ url: `${siteUrl}/og.png`, width: 1792, height: 912, alt: "KEO Saver — ссылка, качество, файл" }],
     },
     twitter: {
       card: "summary_large_image",
       title: "KEO Saver — скачать видео по ссылке",
       description: "Ссылка, качество, готовый файл. Без регистрации.",
-      images: ["/og.png"],
+      images: [`${siteUrl}/og.png`],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
-  };
-}
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

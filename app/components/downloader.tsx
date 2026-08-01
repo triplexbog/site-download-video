@@ -54,6 +54,7 @@ async function getError(response: Response, fallback: string) {
 }
 
 export function Downloader() {
+  const demoOnly = process.env.NEXT_PUBLIC_DEMO_ONLY === "true";
   const [url, setUrl] = useState("");
   const [media, setMedia] = useState<MediaResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -75,6 +76,10 @@ export function Downloader() {
     setError("");
     setNotice("");
     setMedia(null);
+    if (demoOnly) {
+      setNotice("Это демонстрационная версия интерфейса. Сервер скачивания здесь не подключён.");
+      return;
+    }
     setLoading(true);
     try {
       const response = await fetch("/api/extract", {
@@ -141,7 +146,7 @@ export function Downloader() {
       <div className="downloader-topline">
         <span className="live-dot" aria-hidden="true" />
         <span>Онлайн-загрузчик</span>
-        <span className="tool-status">PUBLIC MEDIA</span>
+        <span className="tool-status">{demoOnly ? "ДЕМО" : "PUBLIC MEDIA"}</span>
       </div>
       <div className="downloader-heading">
         <p>{media ? "Ссылка обработана" : "Добавь ссылку"}</p>
@@ -168,7 +173,7 @@ export function Downloader() {
         </div>
         <p id="url-hint" className="field-hint">YouTube, Instagram, TikTok, VK, Rutube и другие</p>
         <button className="analyze-button" type="submit" disabled={loading}>
-          {loading ? <><span className="spinner" aria-hidden="true" /> Анализируем ссылку</> : <>Показать форматы <span aria-hidden="true">→</span></>}
+          {loading ? <><span className="spinner" aria-hidden="true" /> Анализируем ссылку</> : <>{demoOnly ? "Проверить интерфейс" : "Показать форматы"} <span aria-hidden="true">→</span></>}
         </button>
       </form>
 
