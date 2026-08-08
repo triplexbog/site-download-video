@@ -1,5 +1,5 @@
 aiogram>=3.13,<4.0
 fastapi>=0.116,<1.0
 python-dotenv>=1.0,<2.0
-uvicorn[standard]>=0.35,<1.0
+uvicorn[standard]>=0.52.0,<1.0
 yt-dlp>=2024.12.13
